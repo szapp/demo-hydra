@@ -1,0 +1,22 @@
+pipeline:
+  _target_: sklearn.pipeline.Pipeline
+  _convert_: object
+  steps:
+    - - pre_processing
+      - _target_: sklearn.preprocessing.StandardScaler
+        with_mean: True
+    - - feature_engineering
+      - _target_: sklearn.compose.ColumnTransformer
+        transformers:
+          - - pipe
+            - _target_: sklearn.preprocessing.StandardScaler
+              with_mean: False
+            - [col1, col2]
+          - - pass
+            - passthrough
+            - [col3, col4]
+        remainder: passthrough
+        verbose_feature_names_out: False
+    - - model
+      - _target_: sklearn.ensemble.RandomForestRegressor
+        random_state: 42

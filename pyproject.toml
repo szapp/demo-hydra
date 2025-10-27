@@ -1,0 +1,22 @@
+[project]
+name = "demo-hydra"
+version = "0"
+requires-python = ">=3.13"
+dependencies = [
+    "hydra-core>=1.3.2",
+    "pandas>=2.3.3",
+    "scikit-learn>=1.7.2",
+]
+
+[project.scripts]
+demo-hydra = "demo_hydra:main"
+
+[build-system]
+requires = ["uv_build>=0.9.5,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14.2",
+    "ty>=0.0.1a24",
+]
